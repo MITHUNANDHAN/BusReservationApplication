@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VeloCity - Premium Bus Reservation Portal</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Experience high-speed, premium bus bookings with VeloCity. Interactive seat maps, luxury coaches, and real-time reservation.">
+  <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚌</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons (CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- App Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Global Glowing Background Orbs -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="logo" id="nav-logo">
+        <i data-lucide="bus" class="logo-icon"></i>
+        <span class="logo-text">Velo<span>City</span></span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#" class="nav-link active" data-view="home"><i data-lucide="search"></i>Search</a></li>
+          <li><a href="#" class="nav-link" data-view="dashboard" id="nav-dashboard"><i data-lucide="ticket"></i>My Bookings</a></li>
+          <li><a href="#" class="nav-link" data-view="admin"><i data-lucide="shield-check"></i>Admin</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="container">
+    
+    <!-- SECTION 1: SEARCH & LANDING -->
+    <section id="home-view" class="view-section active">
+      <div class="hero-container">
+        <h1>Travel in Comfort.<br>Arrive in Style.</h1>
+        <p class="hero-subtext">Book premium AC sleeper buses and luxury coaches with interactive seat planning and instant booking confirmation.</p>
+      </div>
+
+      <div class="glass-card search-card">
+        <form id="search-form">
+          <div class="form-grid">
+            <!-- Source Input -->
+            <div class="input-group">
+              <label for="search-source"><i data-lucide="map-pin"></i> From</label>
+              <input type="text" id="search-source" placeholder="E.g., Bangalore" required autocomplete="off">
+              <div class="autocomplete-list" id="source-autocomplete"></div>
+            </div>
+
+            <!-- Swap Button -->
+            <button type="button" class="btn-swap" id="btn-swap-routes" aria-label="Swap locations">
+              <i data-lucide="arrow-left-right"></i>
+            </button>
+
+            <!-- Destination Input -->
+            <div class="input-group">
+              <label for="search-destination"><i data-lucide="navigation"></i> To</label>
+              <input type="text" id="search-destination" placeholder="E.g., Chennai" required autocomplete="off">
+              <div class="autocomplete-list" id="dest-autocomplete"></div>
+            </div>
+
+            <!-- Date Input -->
+            <div class="input-group">
+              <label for="search-date"><i data-lucide="calendar"></i> Date of Journey</label>
+              <input type="date" id="search-date" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary btn-search-submit">
+            <span>Find Available Buses</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </form>
+      </div>
+      
+      <!-- Quick Info / Features -->
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon"><i data-lucide="shield-alert"></i></div>
+          <h3>Secure Booking</h3>
+          <p>Your seats are locked instantly during booking to prevent overlap.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i data-lucide="percent"></i></div>
+          <h3>Best Fares</h3>
+          <p>Direct operator fares with no hidden booking charges.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i data-lucide="coffee"></i></div>
+          <h3>Luxury Comfort</h3>
+          <p>Premium amenities, high-speed Wi-Fi, and complimentary water bottles.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SEARCH RESULTS -->
+    <section id="results-view" class="view-section">
+      <div class="section-header">
+        <button class="btn-back" data-target="home"><i data-lucide="arrow-left"></i> Back to Search</button>
+        <div class="search-summary">
+          <h2 id="summary-route">Bangalore to Chennai</h2>
+          <p id="summary-date">Journey Date: June 30, 2026</p>
+        </div>
+      </div>
+
+      <!-- Bus Results List -->
+      <div class="results-list" id="buses-list">
+        <!-- Dynamic bus items will be injected here -->
+      </div>
+      
+      <!-- No Results State -->
+      <div class="no-results" id="no-buses-found" style="display: none;">
+        <i data-lucide="frown" class="no-results-icon"></i>
+        <h3>No Buses Found</h3>
+        <p>We couldn't find any buses for this route on the selected date. Please check alternate dates or routes (e.g. Bangalore, Chennai, Mumbai, Pune, Delhi, Jaipur, Hyderabad).</p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SEAT SELECTION & CHECKOUT -->
+    <section id="booking-view" class="view-section">
+      <div class="section-header">
+        <button class="btn-back" data-target="results"><i data-lucide="arrow-left"></i> Back to Results</button>
+        <div class="bus-booking-info">
+          <h2 id="booking-bus-name">National Express</h2>
+          <p id="booking-bus-details">Multi-Axle Volvo AC Sleeper • Departs: 21:30</p>
+        </div>
+      </div>
+
+      <div class="booking-grid">
+        <!-- Seat Map Column -->
+        <div class="glass-card seat-map-card">
+          <div class="bus-layout-header">
+            <div class="driver-cabin">
+              <span class="driver-wheel"><i data-lucide="cog"></i> Driver</span>
+            </div>
+            <div class="bus-door">Entrance</div>
+          </div>
+          
+          <div class="seat-legend">
+            <div class="legend-item"><span class="legend-box available"></span> Available</div>
+            <div class="legend-item"><span class="legend-box selected"></span> Selected</div>
+            <div class="legend-item"><span class="legend-box occupied"></span> Occupied</div>
+          </div>
+
+          <!-- Interactive Seat Grid -->
+          <div class="seat-container-wrapper">
+            <div class="seat-grid" id="bus-seat-grid">
+              <!-- Dynamically rendered seats -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Checkout Info & Passenger Form Column -->
+        <div class="glass-card checkout-card">
+          <h3>Booking Summary</h3>
+          
+          <div class="summary-details">
+            <div class="summary-row">
+              <span>Selected Seats:</span>
+              <strong id="checkout-seats-list">None</strong>
+            </div>
+            <div class="summary-row">
+              <span>Seat Count:</span>
+              <strong id="checkout-seat-count">0 / 6 Max</strong>
+            </div>
+            <div class="summary-row">
+              <span>Fare Per Seat:</span>
+              <strong id="checkout-base-fare">₹0.00</strong>
+            </div>
+            <div class="summary-row total-row">
+              <span>Total Amount:</span>
+              <strong id="checkout-total-amount">₹0.00</strong>
+            </div>
+          </div>
+
+          <form id="booking-form" class="checkout-form">
+            <h3>Passenger Details</h3>
+            
+            <div class="input-group">
+              <label for="passenger-name"><i data-lucide="user"></i> Full Name</label>
+              <input type="text" id="passenger-name" placeholder="John Doe" required>
+            </div>
+            
+            <div class="input-group">
+              <label for="passenger-email"><i data-lucide="mail"></i> Email Address</label>
+              <input type="email" id="passenger-email" placeholder="john.doe@example.com" required>
+              <span class="input-help">Tickets and invoice will be sent here.</span>
+            </div>
+
+            <div class="payment-section">
+              <h4>Simulated Payment Gateway</h4>
+              <div class="payment-row">
+                <div class="input-group">
+                  <label for="card-num"><i data-lucide="credit-card"></i> Card Number</label>
+                  <input type="text" id="card-num" placeholder="4111 2222 3333 4444" required pattern="\d{16}" title="16-digit card number" value="4111222233334444">
+                </div>
+              </div>
+              <div class="payment-row expiry-cvv">
+                <div class="input-group">
+                  <label for="card-expiry">Expiry</label>
+                  <input type="text" id="card-expiry" placeholder="MM/YY" required pattern="\d{2}/\d{2}" title="MM/YY format" value="12/29">
+                </div>
+                <div class="input-group">
+                  <label for="card-cvv">CVV</label>
+                  <input type="password" id="card-cvv" placeholder="•••" required pattern="\d{3}" title="3-digit CVV" value="123">
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary btn-checkout" id="btn-submit-booking" disabled>
+              <i data-lucide="check-circle-2"></i>
+              <span>Confirm & Pay</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: USER DASHBOARD -->
+    <section id="dashboard-view" class="view-section">
+      <div class="glass-card dashboard-search-card">
+        <h2>Manage Your Bookings</h2>
+        <p>Enter your passenger email to view active tickets, cancel bookings, or download tickets.</p>
+        
+        <form id="dashboard-search-form" class="dashboard-form">
+          <div class="input-group">
+            <input type="email" id="dashboard-email" placeholder="john.doe@example.com" required>
+          </div>
+          <button type="submit" class="btn-primary">
+            <i data-lucide="search"></i>
+            <span>Fetch Tickets</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="booking-history-wrapper">
+        <h3>Your Tickets</h3>
+        <div id="bookings-history-list" class="history-list">
+          <!-- Dynamic booking history injected here -->
+          <div class="dashboard-placeholder">
+            <i data-lucide="ticket" class="placeholder-icon"></i>
+            <p>Enter email above to view booking history.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ADMIN DASHBOARD -->
+    <section id="admin-view" class="view-section">
+      <!-- Admin Authorization view -->
+      <div class="glass-card admin-gate-card" id="admin-gate">
+        <h2>Administrative Console</h2>
+        <p>Access requires operator passcode. (Default: <code>admin123</code>)</p>
+        
+        <form id="admin-gate-form">
+          <div class="input-group">
+            <label for="admin-passcode"><i data-lucide="key-round"></i> Passcode</label>
+            <input type="password" id="admin-passcode" placeholder="Enter Admin Passcode" required>
+          </div>
+          <button type="submit" class="btn-primary">
+            <i data-lucide="lock-keyhole-open"></i>
+            <span>Authorize Access</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Admin Console (hidden by default) -->
+      <div id="admin-console" style="display: none;">
+        <div class="admin-grid">
+          <!-- Add Bus Form -->
+          <div class="glass-card admin-form-card">
+            <h3>Add New Bus Route</h3>
+            <form id="admin-add-bus-form">
+              <div class="form-row">
+                <div class="input-group">
+                  <label for="admin-bus-number">Bus Number</label>
+                  <input type="text" id="admin-bus-number" placeholder="E.g., KA-51-AB-1234" required>
+                </div>
+                <div class="input-group">
+                  <label for="admin-bus-name">Operator Name</label>
+                  <input type="text" id="admin-bus-name" placeholder="E.g., SRS Travels" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="input-group">
+                  <label for="admin-source">From (Source)</label>
+                  <input type="text" id="admin-source" placeholder="E.g., Bangalore" required>
+                </div>
+                <div class="input-group">
+                  <label for="admin-destination">To (Destination)</label>
+                  <input type="text" id="admin-destination" placeholder="E.g., Chennai" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="input-group">
+                  <label for="admin-dep-time">Departure Time</label>
+                  <input type="time" id="admin-dep-time" required>
+                </div>
+                <div class="input-group">
+                  <label for="admin-arr-time">Arrival Time</label>
+                  <input type="time" id="admin-arr-time" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="input-group">
+                  <label for="admin-fare">Ticket Fare (₹)</label>
+                  <input type="number" id="admin-fare" min="100" step="50" placeholder="E.g., 900" required>
+                </div>
+                <div class="input-group">
+                  <label for="admin-seats">Total Seats</label>
+                  <input type="number" id="admin-seats" min="10" max="60" value="40" required>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label for="admin-bus-type">Coach Type</label>
+                <select id="admin-bus-type" required>
+                  <option value="Volvo Multi-Axle AC Sleeper">Volvo Multi-Axle AC Sleeper</option>
+                  <option value="Premium AC Sleeper">Premium AC Sleeper</option>
+                  <option value="AC Seater">AC Seater</option>
+                  <option value="Luxury Coach Non-AC">Luxury Coach Non-AC</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn-primary">
+                <i data-lucide="plus-circle"></i>
+                <span>Add Bus Route</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Bookings & Revenue Reports -->
+          <div class="glass-card admin-report-card">
+            <h3>System Performance & Bookings</h3>
+            <div class="admin-stats">
+              <div class="stat-box">
+                <span class="stat-label">Total Bookings</span>
+                <strong id="stat-total-bookings">0</strong>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Total Revenue</span>
+                <strong id="stat-total-revenue">₹0.00</strong>
+              </div>
+            </div>
+
+            <h4>All System Reservations</h4>
+            <div class="admin-bookings-table-wrapper">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Passenger</th>
+                    <th>Bus / Route</th>
+                    <th>Date</th>
+                    <th>Seats</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-bookings-rows">
+                  <!-- Bookings dynamically loaded -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SUCCESS DIALOG / TICKET MODAL -->
+  <div class="modal-overlay" id="ticket-modal">
+    <div class="modal-content glass-card ticket-card">
+      <div class="ticket-status-success">
+        <i data-lucide="check-circle" class="ticket-success-icon"></i>
+        <h2>Booking Confirmed!</h2>
+        <p>Your ticket is successfully booked. Please show this at boarding.</p>
+      </div>
+
+      <!-- Print/Layout Ticket -->
+      <div class="ticket-body" id="printable-ticket">
+        <div class="ticket-header">
+          <div class="ticket-logo">Velo<span>City</span></div>
+          <div class="ticket-id" id="modal-ticket-id">TXN-00000</div>
+        </div>
+
+        <div class="ticket-route-indicator">
+          <div class="station">
+            <span class="time" id="modal-dep-time">00:00</span>
+            <span class="city" id="modal-source">Source</span>
+          </div>
+          <div class="duration-arrow">
+            <span>Direct</span>
+            <hr>
+            <i data-lucide="bus"></i>
+          </div>
+          <div class="station">
+            <span class="time" id="modal-arr-time">00:00</span>
+            <span class="city" id="modal-destination">Destination</span>
+          </div>
+        </div>
+
+        <div class="ticket-info-grid">
+          <div class="info-block">
+            <span>Passenger</span>
+            <strong id="modal-passenger-name">John Doe</strong>
+          </div>
+          <div class="info-block">
+            <span>Email</span>
+            <strong id="modal-passenger-email">john@example.com</strong>
+          </div>
+          <div class="info-block">
+            <span>Date</span>
+            <strong id="modal-journey-date">June 30, 2026</strong>
+          </div>
+          <div class="info-block">
+            <span>Bus Info</span>
+            <strong id="modal-bus-info">MH-12-Q-9876</strong>
+          </div>
+          <div class="info-block">
+            <span>Seats</span>
+            <strong id="modal-seat-numbers" class="accent-color">12, 13</strong>
+          </div>
+          <div class="info-block">
+            <span>Total Paid</span>
+            <strong id="modal-total-paid">₹1800.00</strong>
+          </div>
+        </div>
+
+        <div class="ticket-footer">
+          <div class="qr-container">
+            <div class="simulated-qr">
+              <!-- Grid overlay for looking like QR code -->
+              <div class="qr-box"></div>
+              <div class="qr-box"></div>
+              <div class="qr-box"></div>
+              <div class="qr-box"></div>
+              <div class="qr-box"></div>
+            </div>
+            <p>Scan for Digital boarding pass</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-primary" id="btn-print-ticket"><i data-lucide="printer"></i> Print / Save PDF</button>
+        <button class="btn-secondary" id="btn-close-ticket">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <p>&copy; 2026 VeloCity Transportation Services Pvt Ltd. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- App Frontend JavaScript -->
+  <script src="js/app.js"></script>
+</body>
+</html>
